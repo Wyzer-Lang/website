@@ -9,10 +9,9 @@ summary: "Good design is as little design as possible. Less, but better—becaus
 The design is the most important factor of a programming language. With a terrible design, a language is considered to be an esolang i.e malbolge or brainfuck , if too good then it becomes a mainstream programming language, people like it and use it.
 
 For the newbies , the question is how much time should we spend on deciding certain things , how we should discuss them , how much we should discuss them. Now you don't simply add or remove stuff from a programming language just because it feels terrible to you, you must have a concrete reason to why you're not having something which other languages do. For example Rust has `mut` but we don't , we don't even have `let` and it's because `var` makes it easier to the human to know that it's a variable as `var` = "variable" . What you shouldn't do is "i don't like the word 'fn' because it's too short and we have a bunch of language extensions which autocomplete anyways" So the first rule we have here is
+^note: There's wyzdom (wisdom) in making a language much readable , if you're a person who doesn't care about how much you type then it's fine to go for longer words like "function" or "export"
 
 > Question your choices i.e "Why X is better than Y"
-
-^note: There's wyzdom (wisdom) in making a language much readable , if you're a person who doesn't care about how much you type then it's fine to go for longer words like "function" or "export"
 
 Now comes where you have to discuss stuff and where you should stress your time on , Time is a very important , learning how to manage time while designing the syntax is even more important 
 
