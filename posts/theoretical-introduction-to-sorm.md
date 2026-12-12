@@ -3,15 +3,15 @@ title: Theoretical Introduction to SORM
 date: 2026-12-12
 tag: Design
 author: Atiksh Sharma
-summary: Here we go again
+summary: here we go again
 ---
 
 Every programming language has to decide when to dispose of values. Garbage collectors perform this check (sometimes interrupting your program), and reference counters track shares but leak when objects refer to each other. Rust requires programmers to specify for each item how long it lives for, and then determines whether programs are safe. Occasionally it incorrectly decides that a safe program is unsafe, for example if a tree structure has child nodes that refer back to their parent. 
 
 I wanted to develop another approach: allowing the compiler to automatically determine when to dispose of values based on how programs are structured (without tracking individual values during execution). 
+^note: Note that whilst there is a static checker for SORM, neither a runtime nor benchmarking facilities are currently available. I'll highlight both confirmed and unconfirmed aspects of SORM.
 
 This is SORM, the Static Ownership Resolution Model, which underlies Wyzer. Here I explain SORM, two correct rules for it and one incorrect rule I originally devised. 
-^note: Note that whilst there is a static checker for SORM, neither a runtime nor benchmarking facilities are currently available. I'll highlight both confirmed and unconfirmed aspects of SORM.
 
 
 ## Every owner has a box
@@ -60,4 +60,4 @@ Both Proust's ASAP thesis and Corbyn's implementation influenced my thinking aro
 
 ## What would you require?
 
-If you develop embedded, games or audio software, what would you want to see implemented in a model such as this before you accepted it as correct? And what do you think would be the first thing to go wrong? Rather than guess, I'd prefer that you tell me. In our discord server: https://discord.gg/zJrRbsbA2V
+If you develop embedded, games or audio software, what would you want to see implemented in a model such as this before you accepted it as correct? And what do you think would be the first thing to go wrong? Rather than guess, I'd prefer that you tell me. In our [Discord Server](https://discord.gg/zJrRbsbA2V)
