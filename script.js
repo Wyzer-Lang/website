@@ -417,7 +417,10 @@
                     }
 
                     blogContainer.innerHTML =
+                        '<div class="blog-post-topbar">' +
                         '<a href="blog.html" class="blog-back">&larr; All posts</a>' +
+                        '<button type="button" id="btn-share-post" class="btn btn-secondary btn-sm">Copy Share Link</button>' +
+                        "</div>" +
                         '<article class="blog-article">' +
                         '<div class="news-item-meta">' +
                         '<span class="post-tag">' + escapeHtml(post.tag || "News") + "</span>" +
@@ -429,6 +432,20 @@
                         '<h2 class="article-title">' + escapeHtml(post.title) + "</h2>" +
                         '<div class="markdown-body">' + parsed.html + "</div>" +
                         "</article>";
+
+                    const shareBtn = document.getElementById("btn-share-post");
+                    if (shareBtn && navigator.clipboard) {
+                        shareBtn.addEventListener("click", function () {
+                            const origin = window.location.origin && window.location.origin !== "null" ? window.location.origin : "";
+                            const shareUrl = origin + "/post/" + encodeURIComponent(post.slug) + "/";
+                            navigator.clipboard.writeText(shareUrl).then(function () {
+                                shareBtn.textContent = "Copied";
+                                setTimeout(function () {
+                                    shareBtn.textContent = "Copy Share Link";
+                                }, 1500);
+                            });
+                        });
+                    }
                 }
             } else {
                 if (blogMain) blogMain.classList.add("main-layout-single");

@@ -1312,3 +1312,15 @@ pre {
     margin-left: 6px;
     font-size: 0.82rem;
 }
+
+.blog-post-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.blog-post-topbar .blog-back {
+    margin-bottom: 0;
+}

@@ -13,6 +13,13 @@ if command -v python3 >/dev/null 2>&1; then
     python3 -c '
 import glob, html, json, os, og_gen
 
+site_host = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL") or os.environ.get("VERCEL_URL") or ""
+base_url = f"https://{site_host}" if site_host else ""
+
+default_og = og_gen.render_og_png("og-default", "Wyzer Programming Language", "Blog", "", "public")
+if os.path.isfile(default_og) and not default_og.endswith(".png"):
+    pass
+
 posts = []
 bundle = {}
 for path in glob.glob("posts/*.md"):
@@ -39,7 +46,7 @@ for path in glob.glob("posts/*.md"):
     os.makedirs(post_dir, exist_ok=True)
     t = html.escape(meta["title"])
     s = html.escape(meta["summary"] or (meta["title"] + " - Wyzer Blog"))
-    img = f"/posts/og/{slug}{og_ext}"
+    img = f"{base_url}/posts/og/{slug}{og_ext}"
     with open(os.path.join(post_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(f"""<!DOCTYPE html>
 <html lang="en">
