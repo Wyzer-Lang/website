@@ -1259,3 +1259,56 @@ pre {
     border-top: 1px solid var(--border);
     margin: 20px 0;
 }
+
+/* Post figures & images */
+.post-figure {
+    margin: 18px 0;
+    padding: 0;
+}
+
+.post-figure img,
+.markdown-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+}
+
+.post-figure figcaption {
+    margin-top: 6px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* Citations & footnotes */
+.cite-ref {
+    font-size: 0.75em;
+    line-height: 0;
+    margin-left: 2px;
+}
+
+.cite-ref a {
+    text-decoration: none;
+}
+
+.post-citations {
+    margin-top: 28px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.post-citations ol {
+    padding-left: 20px;
+}
+
+.post-citations li {
+    margin-bottom: 6px;
+}
+
+.cite-back {
+    margin-left: 6px;
+    font-size: 0.82rem;
+}

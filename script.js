@@ -43,13 +43,38 @@
             .replace(/"/g, "&quot;");
     }
 
-    function renderInline(text) {
+    function sanitizeUrl(url) {
+        const trimmed = String(url || "").trim();
+        if (/^(https?:\/\/|\/|posts\/)/i.test(trimmed)) return trimmed;
+        return "";
+    }
+
+    function renderInline(text, citeState) {
         let out = escapeHtml(text);
         out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
-        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g, function (_, label, url) {
-            const ext = url.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
-            return '<a href="' + url + '"' + ext + ">" + label + "</a>";
+        out = out.replace(/!\[([^\]]*)\]\(([^\s)"]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, function (_, alt, url, caption) {
+            const safe = sanitizeUrl(url);
+            if (!safe) return alt;
+            const titleAttr = caption ? ' title="' + caption + '"' : "";
+            return '<img src="' + safe + '" alt="' + alt + '"' + titleAttr + ' loading="lazy">';
         });
+        out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, url) {
+            const safe = sanitizeUrl(url);
+            if (!safe) return label;
+            const ext = safe.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
+            return '<a href="' + safe + '"' + ext + ">" + label + "</a>";
+        });
+        if (citeState) {
+            out = out.replace(/\[\^([a-zA-Z0-9_-]+)\]/g, function (_, key) {
+                if (!citeState.defs[key]) return "[^" + key + "]";
+                if (!citeState.numbers[key]) {
+                    citeState.order.push(key);
+                    citeState.numbers[key] = citeState.order.length;
+                }
+                const num = citeState.numbers[key];
+                return '<sup class="cite-ref" id="cite-ref-' + num + '"><a href="#cite-' + num + '">[' + num + "]</a></sup>";
+            });
+        }
         out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
         out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
         return out;
@@ -68,7 +93,28 @@
     }
 
     function parseMarkdown(md) {
-        const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+        const rawLines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+        const citeDefs = {};
+        const lines = [];
+        let scanCode = false;
+        for (let i = 0; i < rawLines.length; i++) {
+            const l = rawLines[i];
+            if (l.trim().startsWith("```")) {
+                scanCode = !scanCode;
+                lines.push(l);
+                continue;
+            }
+            if (!scanCode) {
+                const m = l.match(/^\[\^([a-zA-Z0-9_-]+)\]:\s*(.+)$/);
+                if (m) {
+                    citeDefs[m[1]] = m[2].trim();
+                    continue;
+                }
+            }
+            lines.push(l);
+        }
+
+        const citeState = { defs: citeDefs, numbers: {}, order: [] };
         const html = [];
         const sections = [];
         const seenIds = {};
@@ -105,7 +151,15 @@
                 closeList();
                 continue;
             }
-            if (trimmed === "---" || trimmed === "***" || trimmed === "___") {
+            const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^\s)"]+)(?:\s+"([^"]*)")?\)$/);
+            if (imgMatch) {
+                closeList();
+                const safe = sanitizeUrl(imgMatch[2]);
+                if (safe) {
+                    const cap = imgMatch[3] ? "<figcaption>" + renderInline(imgMatch[3], citeState) + "</figcaption>" : "";
+                    html.push('<figure class="post-figure"><img src="' + safe + '" alt="' + escapeHtml(imgMatch[1]) + '" loading="lazy">' + cap + "</figure>");
+                }
+            } else if (trimmed === "---" || trimmed === "***" || trimmed === "___") {
                 closeList();
                 html.push("<hr>");
             } else if (trimmed.startsWith("### ")) {
@@ -113,31 +167,31 @@
                 const text = trimmed.slice(4);
                 const id = slugifyHeading(text, seenIds);
                 sections.push({ level: 3, id: id, text: text });
-                html.push('<h3 id="' + id + '">' + renderInline(text) + "</h3>");
+                html.push('<h3 id="' + id + '">' + renderInline(text, citeState) + "</h3>");
             } else if (trimmed.startsWith("## ")) {
                 closeList();
                 const text = trimmed.slice(3);
                 const id = slugifyHeading(text, seenIds);
                 sections.push({ level: 2, id: id, text: text });
-                html.push('<h2 id="' + id + '">' + renderInline(text) + "</h2>");
+                html.push('<h2 id="' + id + '">' + renderInline(text, citeState) + "</h2>");
             } else if (trimmed.startsWith("# ")) {
                 closeList();
                 const text = trimmed.slice(2);
                 const id = slugifyHeading(text, seenIds);
                 sections.push({ level: 2, id: id, text: text });
-                html.push('<h2 id="' + id + '">' + renderInline(text) + "</h2>");
+                html.push('<h2 id="' + id + '">' + renderInline(text, citeState) + "</h2>");
             } else if (trimmed.startsWith("> ")) {
                 closeList();
-                html.push("<blockquote>" + renderInline(trimmed.slice(2)) + "</blockquote>");
+                html.push("<blockquote>" + renderInline(trimmed.slice(2), citeState) + "</blockquote>");
             } else if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
                 if (!inList) {
                     html.push("<ul>");
                     inList = true;
                 }
-                html.push("<li>" + renderInline(trimmed.slice(2)) + "</li>");
+                html.push("<li>" + renderInline(trimmed.slice(2), citeState) + "</li>");
             } else if (trimmed.startsWith("^note:")) {
                 closeList();
-                const noteHtml = '<aside class="sidenote">' + renderInline(trimmed.slice(6).trim()) + "</aside>";
+                const noteHtml = '<aside class="sidenote">' + renderInline(trimmed.slice(6).trim(), citeState) + "</aside>";
                 const last = html.length > 0 ? html[html.length - 1] : "";
                 if (last.startsWith("<p>") && last.endsWith("</p>")) {
                     html[html.length - 1] = '<div class="prose-row">' + last + noteHtml + "</div>";
@@ -148,13 +202,29 @@
                 }
             } else {
                 closeList();
-                html.push("<p>" + renderInline(trimmed) + "</p>");
+                html.push("<p>" + renderInline(trimmed, citeState) + "</p>");
             }
         }
         closeList();
         if (inCode) {
             html.push("<pre><code>" + escapeHtml(codeLines.join("\n")) + "</code></pre>");
         }
+
+        const allCiteKeys = citeState.order.slice();
+        Object.keys(citeDefs).forEach(function (k) {
+            if (allCiteKeys.indexOf(k) === -1) allCiteKeys.push(k);
+        });
+        if (allCiteKeys.length > 0) {
+            const citeId = slugifyHeading("Citations", seenIds);
+            sections.push({ level: 2, id: citeId, text: "Citations" });
+            const items = allCiteKeys.map(function (key, idx) {
+                const num = citeState.numbers[key] || (idx + 1);
+                const back = citeState.numbers[key] ? ' <a href="#cite-ref-' + num + '" class="cite-back" aria-label="Back to reference">&uarr;</a>' : "";
+                return '<li id="cite-' + num + '">' + renderInline(citeDefs[key], null) + back + "</li>";
+            });
+            html.push('<section class="post-citations"><h2 id="' + citeId + '">Citations</h2><ol>' + items.join("") + "</ol></section>");
+        }
+
         return { html: html.join("\n"), sections: sections };
     }
 
@@ -505,9 +575,11 @@
             codeblock: "\n```\n// code here\n```\n",
             list: "\n- Item one\n- Item two\n",
             link: "[link text](https://example.com)",
+            image: '\n![alt text](posts/assets/image.png "Optional caption")\n',
+            citation: "[^1]\n\n[^1]: Author or Source Title, https://example.com",
             sidenote: "\n^note: **Word**: meaning or quick aside.\n"
         };
-        document.querySelectorAll(".md-toolbar button").forEach(function (btn) {
+        document.querySelectorAll(".md-toolbar button[data-md]").forEach(function (btn) {
             btn.addEventListener("click", function () {
                 const key = btn.getAttribute("data-md");
                 const snippet = snippets[key] || "";
@@ -519,6 +591,44 @@
                 updatePreview();
             });
         });
+
+        const uploadBtn = document.getElementById("btn-upload-image");
+        const uploadInput = document.getElementById("image-upload-input");
+        if (uploadBtn && uploadInput) {
+            uploadBtn.addEventListener("click", function () {
+                uploadInput.click();
+            });
+            uploadInput.addEventListener("change", function () {
+                const file = uploadInput.files && uploadInput.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = async function () {
+                    const dataUrl = reader.result;
+                    let imgPath = "posts/assets/" + file.name;
+                    if (window.location.protocol.startsWith("http")) {
+                        try {
+                            const res = await fetch("/api/upload", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ filename: file.name, dataUrl: dataUrl })
+                            });
+                            if (res.ok) {
+                                const data = await res.json();
+                                imgPath = data.path;
+                                notify("Uploaded image to " + imgPath);
+                            }
+                        } catch (_) {}
+                    }
+                    const snippet = "\n![" + file.name + "](" + imgPath + ")\n";
+                    const start = contentEl.selectionStart || 0;
+                    const end = contentEl.selectionEnd || 0;
+                    contentEl.value = contentEl.value.slice(0, start) + snippet + contentEl.value.slice(end);
+                    updatePreview();
+                    uploadInput.value = "";
+                };
+                reader.readAsDataURL(file);
+            });
+        }
 
         document.getElementById("btn-save-local").addEventListener("click", function () {
             const p = currentPost();

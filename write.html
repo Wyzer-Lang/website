@@ -112,9 +112,13 @@
                             <button type="button" data-md="codeblock" title="Code Block">Block</button>
                             <button type="button" data-md="list" title="Bullet List">List</button>
                             <button type="button" data-md="link" title="Link">Link</button>
+                            <button type="button" data-md="image" title="Insert Image URL">Image</button>
+                            <button type="button" id="btn-upload-image" title="Upload Image to posts/assets/">Upload Img</button>
+                            <button type="button" data-md="citation" title="Insert Citation">Cite</button>
                             <button type="button" data-md="sidenote" title="Side Note beside paragraph">Side Note</button>
                         </div>
                     </div>
+                    <input type="file" id="image-upload-input" accept="image/*" style="display: none;">
                     <textarea id="post-content" rows="18"
                         placeholder="Write your post in Markdown... Use ^note: on the line after a paragraph for a margin side note."></textarea>
                 </div>
