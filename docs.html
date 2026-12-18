@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Wyzer Programming Language</title>
+    <meta name="description" content="Official Wyzer Programming Language documentation for the SORM rewrite.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Wyzer Documentation">
+    <meta property="og:description" content="Official Wyzer Programming Language documentation for the SORM rewrite.">
+    <meta property="og:image" content="/og-default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="/og-default.png">
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <meta name="theme-color" content="#3C4CFF">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono/index.css">
+    <link rel="stylesheet" href="style.css?v=42">
+    <link rel="stylesheet" href="docs.css?v=42">
+</head>
+
+<body class="docs-body">
+    <header class="site-header docs-topbar">
+        <div class="docs-topbar-inner">
+            <div class="docs-topbar-left">
+                <button id="docs-sidebar-toggle" class="docs-icon-btn" type="button" aria-label="Toggle table of contents"
+                    title="Toggle Contents">
+                    <span aria-hidden="true">&#9776;</span>
+                </button>
+                <a href="/" class="brand" aria-label="Wyzer Home">
+                    <svg class="brand-logo" width="24" height="19" viewBox="0 0 354 273" fill="none"
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path
+                            d="M88.5 32.4629L102.799 64.5393H51.3996L119.803 204.052L176.227 108.596L234.583 204.052L301.441 64.5393H250.814L266.659 32.4629H354L238.834 272.07L176.227 169.271L115.552 272.07L0 32.4629H88.5Z"
+                            fill="#3C4CFF" />
+                        <path
+                            d="M104.345 124.828L121.349 159.609L176.613 62.2205L231.877 159.609L248.495 124.828L176.613 0L104.345 124.828Z"
+                            fill="#3C4CFF" />
+                    </svg>
+                    <span class="brand-name">wyzer</span>
+                </a>
+            </div>
+
+            <div class="docs-search-wrap">
+                <input id="docs-search" class="docs-search-input" type="search"
+                    placeholder="Search... (/)" aria-label="Search documentation" autocomplete="off">
+                <div id="docs-search-results" class="docs-search-results" hidden></div>
+            </div>
+
+            <nav class="main-nav docs-top-links" aria-label="Primary Navigation">
+                <a href="/">Home</a>
+                <a href="blog.html">Blog</a>
+                <a href="https://github.com/wyzer-lang/wyzer" target="_blank" rel="noopener">GitHub</a>
+                <div class="theme-picker" id="theme-picker">
+                    <button id="theme-toggle" class="theme-btn" type="button" aria-haspopup="true"
+                        aria-expanded="false" aria-label="Select color theme">Theme &#9662;</button>
+                    <div id="theme-menu" class="theme-menu" role="menu">
+                        <button type="button" class="theme-option" role="menuitem" data-theme-val="wyzer">Wyzer</button>
+                        <button type="button" class="theme-option" role="menuitem" data-theme-val="modus-vivendi">Modus Vivendi</button>
+                        <button type="button" class="theme-option" role="menuitem" data-theme-val="modus-operandi">Modus Operandi</button>
+                        <button type="button" class="theme-option" role="menuitem" data-theme-val="ef-night">Ef Night</button>
+                        <button type="button" class="theme-option" role="menuitem" data-theme-val="catppuccin-mocha">Catppuccin Mocha</button>
+                        <button type="button" class="theme-option" role="menuitem" data-theme-val="gruvbox-hard">Gruvbox Dark Hard</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="docs-shell">
+        <aside id="docs-sidebar" class="docs-sidebar" aria-label="Table of Contents"></aside>
+        <div id="docs-backdrop" class="docs-backdrop" hidden></div>
+
+        <main class="docs-main">
+            <a id="docs-edge-prev" class="docs-edge-nav docs-edge-prev" href="#" aria-label="Previous chapter" hidden>
+                <span aria-hidden="true">&#8249;</span>
+            </a>
+            <div class="docs-article-wrap">
+                <header class="book-chapter-header">
+                    <h1 id="docs-chapter-title" class="book-chapter-title"></h1>
+                    <div id="docs-chapter-kicker" class="docs-chapter-kicker"></div>
+                </header>
+                <article id="docs-content" class="markdown-body docs-article"></article>
+            </div>
+            <a id="docs-edge-next" class="docs-edge-nav docs-edge-next" href="#" aria-label="Next chapter" hidden>
+                <span aria-hidden="true">&#8250;</span>
+            </a>
+        </main>
+    </div>
+
+    <script src="docs/bundle.js?v=39"></script>
+    <script src="script.js?v=39"></script>
+    <script src="docs.js?v=39"></script>
+</body>
+
+</html>

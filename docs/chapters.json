@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "foreword",
+    "section": "Preface",
+    "number": "",
+    "title": "Foreword"
+  },
+  {
+    "slug": "01-introduction",
+    "section": "Overview",
+    "number": "1.",
+    "title": "Introduction"
+  },
+  {
+    "slug": "02-getting-started",
+    "section": "Overview",
+    "number": "2.",
+    "title": "Getting Started"
+  },
+  {
+    "slug": "03-hello-world",
+    "section": "Language",
+    "number": "3.",
+    "title": "Hello World"
+  },
+  {
+    "slug": "04-data-types",
+    "section": "Language",
+    "number": "4.",
+    "title": "Data Types"
+  },
+  {
+    "slug": "05-variables",
+    "section": "Language",
+    "number": "5.",
+    "title": "Variables"
+  },
+  {
+    "slug": "06-functions",
+    "section": "Language",
+    "number": "6.",
+    "title": "Functions"
+  },
+  {
+    "slug": "07-structs",
+    "section": "Language",
+    "number": "7.",
+    "title": "Structs"
+  },
+  {
+    "slug": "08-sorm-regions",
+    "section": "Looking Into SORM",
+    "number": "8.",
+    "title": "Regions, Rule M, and Rule P"
+  },
+  {
+    "slug": "09-sorm-safety",
+    "section": "Looking Into SORM",
+    "number": "9.",
+    "title": "SORM Safety Rules"
+  },
+  {
+    "slug": "10-standard-library",
+    "section": "Standard Library",
+    "number": "10.",
+    "title": "Standard Library"
+  }
+]

@@ -6,21 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wyzer Programming Language</title>
     <meta name="description"
-        content="Wyzer is a compiled systems programming language currently being rewritten around SORM.">
+        content="Wyzer is a statically typed, compiled, resource-oriented programming language with integrated distributed safety via choreographic programming and SORM.">
 
     <link rel="icon" type="image/svg+xml" href="/icon.svg">
     <meta name="theme-color" content="#3C4CFF">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Wyzer Programming Language">
     <meta property="og:description"
-        content="Wyzer is a compiled systems programming language currently being rewritten around SORM.">
+        content="Wyzer is a statically typed, compiled, resource-oriented programming language with integrated distributed safety via choreographic programming and SORM.">
     <meta property="og:image" content="/og-default.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Wyzer Programming Language">
     <meta name="twitter:description"
-        content="Wyzer is a compiled systems programming language currently being rewritten around SORM.">
+        content="Wyzer is a statically typed, compiled, resource-oriented programming language with integrated distributed safety via choreographic programming and SORM.">
     <meta name="twitter:image" content="/og-default.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono/index.css">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 
 <body>
@@ -40,52 +41,87 @@
             </a>
 
             <nav class="main-nav" aria-label="Primary Navigation">
-                <a href="#sorm">SORM</a>
+                <a href="docs.html">Docs</a>
                 <a href="blog.html">News &amp; Blog</a>
                 <a href="https://discord.gg/RhpPhkTrVu" target="_blank" rel="noopener">Community</a>
                 <a href="https://github.com/wyzer-lang/wyzer" target="_blank" rel="noopener">GitHub</a>
-                <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme"
-                    title="Toggle dark/light theme">
-                    <span id="theme-icon">☾</span>
+                <button id="theme-simple-toggle" class="theme-btn" type="button" aria-label="Toggle light/dark theme"
+                    title="Toggle light/dark theme">
+                    <span id="theme-simple-icon">☾</span>
                 </button>
             </nav>
         </div>
     </header>
 
     <section class="hero">
-        <div class="container hero-single">
+        <div class="container hero-grid">
             <div class="hero-copy">
                 <h1>Wyzer Programming Language</h1>
                 <p class="hero-lead">
-                    Wyzer is a compiled programming language currently being rewritten from the ground
-                    up around SORM (Static Ownership Resolution Model). Legacy docs and examples are retired while the
-                    new
-                    compiler and specification are under active development.
+                    Wyzer is a statically typed, compiled, resource-oriented programming language with
+                    integrated distributed safety via choreographic programming and SORM.
                 </p>
                 <div class="hero-actions">
-                    <a href="blog.html" class="btn btn-primary">News &amp; Blog</a>
+                    <a href="docs.html" class="btn btn-primary">Documentation</a>
+                    <a href="blog.html" class="btn btn-secondary">News &amp; Blog</a>
                     <a href="https://github.com/wyzer-lang/wyzer" target="_blank" rel="noopener"
                         class="btn btn-secondary">Source on GitHub</a>
                 </div>
+            </div>
+
+            <div class="hero-snippet" aria-label="Hello World example in Wyzer">
+                <div class="hero-snippet-gutter" aria-hidden="true">
+                    <span>1</span>
+                    <span>2</span>
+                    <span>3</span>
+                    <span>4</span>
+                    <span>5</span>
+                </div>
+                <pre class="hero-snippet-code"><code><span class="tok-kw">use</span> std.io;
+
+<span class="tok-kw">fn</span> <span class="tok-fn">main</span>() {
+    io.<span class="tok-fn">println</span>(<span class="tok-str">"hello world"</span>);
+}</code></pre>
+                <span class="hero-snippet-lang">main.wyz</span>
             </div>
         </div>
     </section>
 
     <main class="container main-layout">
         <div class="content-column">
-            <section id="sorm" class="content-section">
-                <h2>Static Ownership Resolution Model (SORM)</h2>
-                <p>
-                    Wyzer is currently undergoing a full rewrite centered on SORM.
-                    Instead of carrying over older abstractions, the language semantics, type system,
-                    and compiler are being rebuilt cleanly around SORM from first principles.
-                </p>
-                <p>
-                    Progress notes, design decisions, and milestone updates are published in
-                    <a href="blog.html">News &amp; Blog</a>. Development happens openly under the
-                    Apache 2.0 License on
-                    <a href="https://github.com/wyzer-lang/wyzer" target="_blank" rel="noopener">GitHub</a>.
-                </p>
+            <section id="features" class="content-section">
+                <h2>Why Wyzer</h2>
+                <div class="pillars-grid">
+                    <article class="pillar">
+                        <h3>Performance</h3>
+                        <p>
+                            Compiled directly to native machine code with Static Ownership Resolution
+                            Model (SORM), delivering predictable execution speed without garbage
+                            collection pauses.
+                        </p>
+                    </article>
+                    <article class="pillar">
+                        <h3>Reliability</h3>
+                        <p>
+                            Static typing, deterministic resource ownership, and compile-time protocol
+                            checks catch memory and distributed coordination bugs before runtime.
+                        </p>
+                    </article>
+                    <article class="pillar">
+                        <h3>Productivity</h3>
+                        <p>
+                            Clean, explicit syntax with one unified model for local resources and
+                            multi-node logic, avoiding boilerplate serialization and function coloring.
+                        </p>
+                    </article>
+                    <article class="pillar">
+                        <h3>Distributed Safety</h3>
+                        <p>
+                            Integrated choreographic programming lets you express multi-node
+                            interactions in a single statically verified program.
+                        </p>
+                    </article>
+                </div>
             </section>
 
             <section id="news" class="content-section">
@@ -106,10 +142,7 @@
                 <div class="sidebox-header">News &amp; Blog</div>
                 <div class="sidebox-body">
                     <ul id="sidebar-posts-list" class="side-links">
-                        <li>
-                            <span class="side-post-date">2026-11-30</span>
-                            <a href="blog.html?post=rewriting-wyzer-around-sorm">Rewriting Wyzer Around SORM</a>
-                        </li>
+                        <li><a href="blog.html">Browse all posts</a></li>
                     </ul>
                     <p class="sidebox-more"><a href="blog.html">View all articles &rarr;</a></p>
                 </div>
@@ -149,7 +182,7 @@
     </footer>
 
     <script src="posts/bundle.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=4"></script>
 </body>
 
 </html>

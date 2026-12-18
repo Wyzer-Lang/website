@@ -1,4 +1,17 @@
 {
   "buildCommand": "bash build.sh",
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/blog.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "post",
+          "value": "(?<slug>.+)"
+        }
+      ],
+      "destination": "/post/:slug/index.html"
+    }
+  ]
 }

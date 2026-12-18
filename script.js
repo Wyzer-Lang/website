@@ -2,23 +2,72 @@
     const DRAFT_KEY = "wyzer-blog-drafts";
     const root = document.documentElement;
     const themeToggle = document.getElementById("theme-toggle");
-    const themeIcon = document.getElementById("theme-icon");
-
+    const themeMenu = document.getElementById("theme-menu");
+    const themePicker = document.getElementById("theme-picker");
+    const themeOptions = document.querySelectorAll(".theme-option");
     function applyTheme(theme) {
-        root.setAttribute("data-theme", theme);
-        if (themeIcon) {
-            themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+        const chosen = theme || "wyzer";
+        if (chosen === "wyzer") {
+            root.removeAttribute("data-theme");
+        } else {
+            root.setAttribute("data-theme", chosen);
         }
+        themeOptions.forEach(function (opt) {
+            opt.classList.toggle("active", opt.getAttribute("data-theme-val") === chosen);
+        });
     }
 
-    const savedTheme = localStorage.getItem("wyzer-theme");
-    applyTheme(savedTheme || "dark");
+    if (themeToggle && themeMenu) {
+        const savedTheme = localStorage.getItem("wyzer-theme");
+        applyTheme(savedTheme || "wyzer");
+        themeToggle.addEventListener("click", function (e) {
+            e.stopPropagation();
+            const isOpen = themeMenu.classList.toggle("open");
+            themeToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
 
-    if (themeToggle) {
-        themeToggle.addEventListener("click", function () {
-            const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-            applyTheme(next);
-            localStorage.setItem("wyzer-theme", next);
+        themeOptions.forEach(function (opt) {
+            opt.addEventListener("click", function () {
+                const next = opt.getAttribute("data-theme-val");
+                applyTheme(next);
+                localStorage.setItem("wyzer-theme", next);
+                themeMenu.classList.remove("open");
+                themeToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        document.addEventListener("click", function (e) {
+            if (themePicker && !themePicker.contains(e.target)) {
+                themeMenu.classList.remove("open");
+                themeToggle.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                themeMenu.classList.remove("open");
+                themeToggle.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+
+    const simpleToggle = document.getElementById("theme-simple-toggle");
+    const simpleIcon = document.getElementById("theme-simple-icon");
+    if (simpleToggle) {
+        function applySimpleTheme(mode) {
+            if (mode === "light") {
+                root.setAttribute("data-theme", "light");
+                if (simpleIcon) simpleIcon.textContent = "☀";
+            } else {
+                root.removeAttribute("data-theme");
+                if (simpleIcon) simpleIcon.textContent = "☾";
+            }
+        }
+        applySimpleTheme(localStorage.getItem("wyzer-site-theme") || "dark");
+        simpleToggle.addEventListener("click", function () {
+            const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+            applySimpleTheme(next);
+            localStorage.setItem("wyzer-site-theme", next);
         });
     }
 
@@ -195,6 +244,10 @@
                 const last = html.length > 0 ? html[html.length - 1] : "";
                 if (last.startsWith("<p>") && last.endsWith("</p>")) {
                     html[html.length - 1] = '<div class="prose-row">' + last + noteHtml + "</div>";
+                } else if (last === "</ul>") {
+                    const ulIdx = html.lastIndexOf("<ul>");
+                    const listHtml = html.slice(ulIdx).join("\n");
+                    html.splice(ulIdx, html.length - ulIdx, '<div class="prose-row">' + listHtml + noteHtml + "</div>");
                 } else if (last.startsWith('<div class="prose-row">')) {
                     html[html.length - 1] = last.slice(0, -6) + noteHtml + "</div>";
                 } else {
@@ -417,10 +470,7 @@
                     }
 
                     blogContainer.innerHTML =
-                        '<div class="blog-post-topbar">' +
                         '<a href="blog.html" class="blog-back">&larr; All posts</a>' +
-                        '<button type="button" id="btn-share-post" class="btn btn-secondary btn-sm">Copy Share Link</button>' +
-                        "</div>" +
                         '<article class="blog-article">' +
                         '<div class="news-item-meta">' +
                         '<span class="post-tag">' + escapeHtml(post.tag || "News") + "</span>" +
@@ -432,20 +482,6 @@
                         '<h2 class="article-title">' + escapeHtml(post.title) + "</h2>" +
                         '<div class="markdown-body">' + parsed.html + "</div>" +
                         "</article>";
-
-                    const shareBtn = document.getElementById("btn-share-post");
-                    if (shareBtn && navigator.clipboard) {
-                        shareBtn.addEventListener("click", function () {
-                            const origin = window.location.origin && window.location.origin !== "null" ? window.location.origin : "";
-                            const shareUrl = origin + "/post/" + encodeURIComponent(post.slug) + "/";
-                            navigator.clipboard.writeText(shareUrl).then(function () {
-                                shareBtn.textContent = "Copied";
-                                setTimeout(function () {
-                                    shareBtn.textContent = "Copy Share Link";
-                                }, 1500);
-                            });
-                        });
-                    }
                 }
             } else {
                 if (blogMain) blogMain.classList.add("main-layout-single");
