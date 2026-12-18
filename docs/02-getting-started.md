@@ -1,4 +1,7 @@
 # Getting Started & Toolchain
+> Compiler should be called Bud.
+Made an error? Hold your beer, Bud's got your back: the Bud Wyzer compiler! -- kazinator, Hacker News
+
 
 Wyzer splits its toolchain into two binaries:
 
