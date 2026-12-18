@@ -22,14 +22,14 @@
     --code-bg: #07080a;
     --code-header: #111317;
     --code-border: #1f232b;
-    --code-text: #ffffff;
-    --tok-kw: #ff5f56;
-    --tok-str: #5af78e;
-    --tok-fn: #57c7ff;
-    --tok-ty: #f3f99d;
-    --tok-num: #ff9f43;
-    --tok-cmt: #8c96a8;
-    --tok-role: #ff6ac1;
+    --code-text: #d4d4d4;
+    --tok-kw: #569cd6;
+    --tok-str: #ce9178;
+    --tok-fn: #dcdcaa;
+    --tok-ty: #4ec9b0;
+    --tok-num: #b5cea8;
+    --tok-cmt: #6a9955;
+    --tok-role: #c586c0;
 
     --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-serif: "Crimson", Georgia, serif;
